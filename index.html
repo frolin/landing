@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SokolWorkshop — Документ-отчёт по росту продаж (ProfitCraft)</title>
+  <meta name="description" content="Чистый и понятный отчёт: 3 причины просадки, 3 быстрые победы, прогноз эффекта, план на 14 дней, 10 задач с ICE и проверками, контент-план, тех-фиксы и RACI." />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Контрастная пара: Fraunces (дисплей) + Plus Jakarta Sans (интерфейс/текст) -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        container: { center: true, padding: '1.25rem', screens: { '2xl': '1200px' } },
+        extend: {
+          fontFamily: {
+            display: ['Fraunces','serif'],
+            sans: ['Plus Jakarta Sans','Inter','system-ui','sans-serif']
+          },
+          colors: {
+            ink: { 950:'#0b1020', 900:'#101426', 800:'#151b34' },
+            brand: {
+              50:'#ecfeff',100:'#cffafe',200:'#a5f3fc',300:'#67e8f9',400:'#22d3ee',
+              500:'#06b6d4',600:'#0891b2',700:'#0e7490',800:'#155e75',900:'#164e63'
+            },
+            accent: { 400:'#fb923c', 500:'#f97316', 600:'#ea580c' },
+            ok: { 500:'#10b981' }, warn: { 500:'#f59e0b' }
+          },
+          boxShadow: {
+            sheet: '0 40px 120px rgba(0,0,0,.25), 0 8px 24px rgba(0,0,0,.18)',
+            card: '0 14px 36px rgba(2,6,23,.14)'
+          },
+          backgroundImage: {
+            paper: 'radial-gradient(1200px 500px at 0% 0%, rgba(6,182,212,.12), transparent 50%), radial-gradient(1000px 420px at 100% -10%, rgba(249,115,22,.10), transparent 55%)',
+            stripes: 'repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0px, rgba(255,255,255,.08) 1px, transparent 1px, transparent 14px)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root{ --doc-bg: 246,248,250; --card: 255,255,255; --blur: 16px; }
+    .glass{ background: rgba(var(--card),.92); backdrop-filter: blur(var(--blur)); border:1px solid rgba(255,255,255,.35) }
+    .divider{ height:1px; background:linear-gradient(90deg,transparent,rgba(100,116,139,.5),transparent) }
+    .sec{ position:relative; scroll-margin-top:96px }
+    .sec[data-step]::before{
+      content: attr(data-step);
+      position:absolute; left:-.25rem; top:-2.3rem;
+      font-family:'Fraunces',serif; font-weight:900; line-height:.8;
+      font-size: clamp(3.2rem, 6vw, 5.4rem);
+      background: linear-gradient(180deg,#06b6d4,#f97316);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      opacity:.2; pointer-events:none;
+    }
+    .tag{ font-size:11px; letter-spacing:.06em }
+    .copy-btn{ position:absolute; top:.5rem; right:.5rem; }
+    pre{ white-space:pre-wrap }
+    @media print{
+      .no-print{ display:none !important }
+      body{ background:#fff !important; color:#111 !important }
+      header{ position:static !important; background:#fff !important; box-shadow:none !important }
+      .glass{ background:#fff !important; box-shadow:none !important; border:1px solid #e5e7eb }
+      section{ break-inside: avoid }
+      .sec{ page-break-before: always }
+    }
+  </style>
+
+  <!-- Библиотеки -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-[rgb(var(--doc-bg))] text-slate-900 dark:bg-ink-950 dark:text-slate-50 selection:bg-brand-200/80 selection:text-ink-900 font-sans">
+
+  <!-- Шапка -->
+  <header class="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/85 dark:supports-[backdrop-filter]:bg-ink-900/70 border-b border-white/30">
+    <nav class="container flex items-center justify-between py-4">
+      <a href="#" class="flex items-center gap-3">
+        <span class="inline-flex w-9 h-9 rounded-md bg-gradient-to-br from-brand-500 to-accent-500 shadow-card"></span>
+        <span class="font-display text-xl font-black tracking-tight">SokolWorkshop — рост продаж</span>
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#owner-summary" class="hover:text-brand-600 font-semibold">Сводка</a>
+        <a href="#plan-14" class="hover:text-brand-600 font-semibold">14 дней</a>
+        <a href="#tasks" class="hover:text-brand-600 font-semibold">10 задач</a>
+        <a href="#content-plan" class="hover:text-brand-600 font-semibold">Контент</a>
+        <a href="#tech" class="hover:text-brand-600 font-semibold">Тех-фикс</a>
+        <a href="#raci" class="hover:text-brand-600 font-semibold">RACI</a>
+        <button id="printBtn" class="no-print px-3 py-2 rounded-md bg-ink-950 text-white hover:bg-black shadow-card">Экспорт PDF</button>
+        <button id="themeToggle" aria-label="Тема" class="p-2 rounded-md hover:bg-slate-900/5 dark:hover:bg-white/5">
+          <svg class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none"><path d="M12 4V2M12 22v-2M4.93 4.93L3.51 3.51M20.49 20.49l-1.42-1.42M4 12H2m20 0h-2M4.93 19.07l-1.42 1.42M20.49 3.51l-1.42 1.42" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+          <svg class="w-5 h-5 dark:hidden" viewBox="0 0 24 24" fill="none"><path d="M20 15.5A8.38 8.38 0 1 1 8.5 4c.2 0 .4.01.6.03A7 7 0 1 0 20 15.5z" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Обложка / проект -->
+  <section class="container py-12 md:py-16">
+    <div class="glass rounded-3xl p-8 md:p-12 shadow-sheet bg-paper relative overflow-hidden">
+      <div class="absolute -right-24 -top-24 w-[420px] h-[420px] rounded-full bg-gradient-to-b from-brand-400 to-accent-600 opacity-20 blur-3xl"></div>
+      <div class="grid md:grid-cols-2 gap-10 items-start">
+        <div class="space-y-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/90 text-white tag">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse"></span>
+            Документ-отчёт · быстрый эффект за 14 дней · закрепление за 90 дней
+          </span>
+          <h1 class="font-display text-4xl md:text-[54px] leading-[1.05] font-black tracking-tight">
+            Проект по улучшению <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-accent-500">SokolWorkshop</span>
+          </h1>
+          <p class="text-lg text-slate-700 dark:text-slate-200">
+            Что делает компания: <b>шьёт под заказ</b> средневековые и фэнтези-костюмы/доспехи (по меркам), доставка по миру, есть рассрочка и «срочный» заказ.
+          </p>
+          <p class="text-slate-600 dark:text-slate-300">Цель отчёта: показать, что мешает продажам сейчас, и какие шаги дадут быстрый и измеримый рост.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#owner-summary" class="px-5 py-3 rounded-lg bg-ink-950 text-white hover:bg-black shadow-card font-semibold">Перейти к сводке</a>
+            <a href="#plan-14" class="px-5 py-3 rounded-lg ring-2 ring-ink-950/15 hover:bg-ink-950/5 dark:hover:bg-white/5 font-semibold">План на 14 дней</a>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-6 bg-white/95 dark:bg-white/10 ring-1 ring-white/40">
+          <canvas id="kpiChart" class="w-full h-56"></canvas>
+          <div class="grid grid-cols-2 gap-3 mt-5 text-sm">
+            <div class="p-4 rounded-xl bg-white/90 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+              <div class="uppercase tag text-slate-500">Add-to-cart</div>
+              <div class="text-2xl font-extrabold text-ok-500">+15–40%</div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/90 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+              <div class="uppercase tag text-slate-500">Выходы с PDP</div>
+              <div class="text-2xl font-extrabold text-accent-500">−10–20%</div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/90 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+              <div class="uppercase tag text-slate-500">Выручка</div>
+              <div class="text-2xl font-extrabold">≈ +57%</div>
+              <div class="text-[12px] text-slate-500">+$12k…+$58k / мес</div>
+            </div>
+            <div class="p-4 rounded-xl bg-white/90 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+              <div class="uppercase tag text-slate-500">Лиды (квиз)</div>
+              <div class="text-2xl font-extrabold">3–5%</div>
+            </div>
+          </div>
+          <p class="mt-3 text-[12px] text-slate-600 dark:text-slate-300">Диапазон основан на типичных e-commerce «made to order». Точный эффект зафиксируем в GA4 после включения счётчиков.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Сводка для владельца -->
+  <section id="owner-summary" class="sec container py-10 md:py-14" data-step="01">
+    <header class="mb-6">
+      <h2 class="font-display text-3xl md:text-4xl font-black tracking-tight">Сводка для владельца</h2>
+      <p class="text-slate-600 dark:text-slate-300">О чём этот документ — один экран, без воды.</p>
+    </header>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl bg-ink-950 text-white shadow-card">
+        <div class="uppercase tag opacity-80">3 причины просадки</div>
+        <ul class="mt-3 space-y-2 text-[15px]">
+          <li>Старые и новые страницы вперемешку — путаница у людей и поисковиков.</li>
+          <li>«Sold out» на товарах под заказ — выглядит как закрытый магазин.</li>
+          <li>Сроки/доставка/возврат не видны сразу — страшно платить вперёд.</li>
+        </ul>
+      </div>
+      <div class="p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+        <div class="uppercase tag text-slate-500">3 лёгкие победы (1–3 дня)</div>
+        <ul class="mt-3 space-y-2 text-[15px]">
+          <li>«Sold out» → <b>Made to order / Pre-order</b> + бейджи <b>Rush / Installments</b>.</li>
+          <li>Шапка: оффер <b>4–8 недель · DHL 5–7 дней · рассрочка</b> + 3 CTA.</li>
+          <li>Подвал: видимые <b>Доставка / Возврат / Условия / Контакты</b>.</li>
+        </ul>
+      </div>
+      <div class="p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+        <div class="uppercase tag text-slate-500">Горизонт</div>
+        <ul class="mt-3 space-y-2 text-[15px]">
+          <li><b>14 дней</b> — быстрый эффект и фиксация нулевых метрик.</li>
+          <li><b>90 дней</b> — закрепление результата и масштабирование.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider container"></div>
+
+  <!-- План на 14 дней -->
+  <section id="plan-14" class="sec container py-10 md:py-14" data-step="02">
+    <header class="mb-6">
+      <h2 class="font-display text-3xl md:text-4xl font-black tracking-tight">План на 14 дней (коротко)</h2>
+    </header>
+    <ol class="grid md:grid-cols-2 gap-6">
+      <li class="p-5 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10"><b>Дни 1–2:</b> шапка с оффером и 3 кнопками; подвал с политиками и контактами.</li>
+      <li class="p-5 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10"><b>Дни 3–4:</b> «Sold out» → Made to order / Pre-order; бейджи Rush/Installments.</li>
+      <li class="p-5 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10"><b>Дни 5–6:</b> первый экран PDP: 3 буллета + вкладки Размеры/Доставка/Кастом/Оплата.</li>
+      <li class="p-5 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10"><b>Дни 7–8:</b> квиз «Start custom order» + авто-письмо «Как снять мерки».</li>
+      <li class="p-5 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10"><b>Дни 9–10:</b> 3 мини-кейса с фото + блок отзывов (UGC).</li>
+      <li class="p-5 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10"><b>Дни 11–12:</b> редиректы со старых страниц; обновить sitemap.</li>
+      <li class="p-5 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10"><b>Дни 13–14:</b> тексты 3 ключевых коллекций + schema; включить GA4/пиксели и 1–2 A/B-теста.</li>
+    </ol>
+  </section>
+
+  <div class="divider container"></div>
+
+  <!-- 10 задач — оглавление -->
+  <section id="tasks" class="sec container py-10 md:py-14" data-step="03">
+    <header class="mb-6 flex items-end justify-between gap-6">
+      <div>
+        <h2 class="font-display text-3xl md:text-4xl font-black tracking-tight">10 задач (каждая — отдельный экран)</h2>
+        <p class="text-slate-600 dark:text-slate-300">Как читать карточки: <b>Почему</b> → <b>Что сделать</b> → <b>Шаблон</b> (копируйте) → <b>Ответственный</b> → <b>Срок</b> → <b>ICE</b> → <b>Проверка в GA4</b>.</p>
+      </div>
+      <div class="hidden md:grid grid-cols-10 gap-1 w-[480px]">
+        <!-- мини-бар по ICE -->
+        <!-- max=600 для масштаба -->
+        <div style="height:8px" class="bg-brand-500/70 rounded" title="1) 392" style="width:39%"></div>
+        <div style="height:8px" class="bg-brand-500/70 rounded" title="2) 504" style="width:50%"></div>
+        <div style="height:8px" class="bg-brand-500/70 rounded" title="3) 448" style="width:45%"></div>
+        <div style="height:8px" class="bg-brand-500/70 rounded" title="4) 378" style="width:38%"></div>
+        <div style="height:8px" class="bg-brand-500/70 rounded" title="5) 567" style="width:57%"></div>
+        <div style="height:8px" class="bg-brand-500/70 rounded" title="6) 336" style="width:34%"></div>
+        <div style="height:8px" class="bg-brand-500/70 rounded" title="7) 294" style="width:29%"></div>
+        <div style="height:8px" class="bg-brand-500/70 rounded" title="8) 448" style="width:45%"></div>
+        <div style="height:8px" class="bg-brand-500/70 rounded" title="9) 294" style="width:29%"></div>
+        <div style="height:8px" class="bg-brand-500/70 rounded" title="10) 504" style="width:50%"></div>
+      </div>
+    </header>
+  </section>
+
+  <!-- Задача 1 -->
+  <section class="sec container py-10 md:py-14" id="task-1" data-step="T1">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="p-6 rounded-2xl bg-ink-950 text-white shadow-card">
+        <h3 class="font-display text-2xl font-black">1) Поднять кликабельность карточек категорий на 20–40%</h3>
+        <p class="mt-3"><b>Почему:</b> в списках не видно выгоды «шьём по меркам» и сроков — люди реже кликают внутрь.</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><b>Что сделать (1–2 часа):</b> заголовок категории «{Категория} — Made to order»; бейджи на превью; первые 2 строки — выгода и сроки.</li>
+          <li><b>Ответственный:</b> R Маркетолог · A Владелец · C Контент · I Девелопер</li>
+          <li><b>Срок:</b> 2 дня · <b>ICE:</b> 392</li>
+          <li><b>Проверка:</b> CTR по категориям (клики/просмотры), глубина скролла.</li>
+        </ul>
+      </div>
+      <div class="relative p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+        <button class="copy-btn tag px-2 py-1 rounded bg-ink-950 text-white" data-copy="#tpl-1">Копировать</button>
+        <div class="uppercase tag text-slate-500">Шаблон</div>
+        <pre id="tpl-1" class="mt-3 text-sm">
+H1: {Category} for LARP &amp; Cosplay — Made to Measure
+Snippet (150–160 симв.): Made to order · Production 4–8 weeks · DHL worldwide 5–7 days
+Перелинковка: из текста — на 3 лучшие карточки товаров
+Бейджи на превью: Made to measure · Rush · Installments
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Задача 2 -->
+  <section class="sec container py-10 md:py-14" id="task-2" data-step="T2">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="p-6 rounded-2xl bg-ink-950 text-white shadow-card">
+        <h3 class="font-display text-2xl font-black">2) Убрать «Sold out» → Made to order/Pre-order + Rush</h3>
+        <p class="mt-3"><b>Почему:</b> «Sold out» = «закрыто». Для кастома это убивает продажи.</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><b>Что сделать (1–2 часа):</b> заменить лейбл; добавить опцию Rush (+%/+$); вынести сроки/доставку в буллеты.</li>
+          <li><b>Ответственный:</b> R Девелопер · A Владелец · C Маркетолог · I Контент</li>
+          <li><b>Срок:</b> 2 дня · <b>ICE:</b> 504</li>
+          <li><b>Проверка:</b> доля add_to_cart, клики по опции Rush.</li>
+        </ul>
+      </div>
+      <div class="relative p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+        <button class="copy-btn tag px-2 py-1 rounded bg-ink-950 text-white" data-copy="#tpl-2">Копировать</button>
+        <div class="uppercase tag text-slate-500">Шаблон буллетов на PDP</div>
+        <pre id="tpl-2" class="mt-3 text-sm">
+Made-to-measure · Production 4–8 weeks · DHL 5–7 days · Installments
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Задача 3 -->
+  <section class="sec container py-10 md:py-14" id="task-3" data-step="T3">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="p-6 rounded-2xl bg-ink-950 text-white shadow-card">
+        <h3 class="font-display text-2xl font-black">3) Оффер в шапке + поднять клики по 3 CTA на 20–35%</h3>
+        <p class="mt-3"><b>Почему:</b> «что/когда/как» должно быть видно сразу.</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><b>Что сделать (1–2 часа):</b> H1+саб: Cinematic-grade · 4–8 недель · DHL 5–7; 3 кнопки: Start custom / In-stock / Sizing; иконки выгод.</li>
+          <li><b>Ответственный:</b> R Маркетолог · A Владелец · C Девелопер · I Контент</li>
+          <li><b>Срок:</b> 1 день · <b>ICE:</b> 448</li>
+          <li><b>Проверка:</b> клики по 3 CTA, время взаимодействия.</li>
+        </ul>
+      </div>
+      <div class="relative p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+        <button class="copy-btn tag px-2 py-1 rounded bg-ink-950 text-white" data-copy="#tpl-3">Копировать</button>
+        <div class="uppercase tag text-slate-500">Шаблон Hero</div>
+        <pre id="tpl-3" class="mt-3 text-sm">
+H1: Cinematic-grade medieval & fantasy costumes
+Sub: Made to your measurements · Production 4–8 weeks · DHL worldwide 5–7 days · Installments available
+Buttons: [Start custom order] [Shop in-stock] [Sizing guide]
+Anchor: link to /shipping and to PDP tabs
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Задача 4 -->
+  <section class="sec container py-10 md:py-14" id="task-4" data-step="T4">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="p-6 rounded-2xl bg-ink-950 text-white shadow-card">
+        <h3 class="font-display text-2xl font-black">4) Перестроить первый экран карточки товара</h3>
+        <p class="mt-3"><b>Почему:</b> длинный текст не отвечает быстро на главные вопросы.</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><b>Что сделать (1–2 часа):</b> галерея → заголовок → цена/опции → кнопка → 3 буллета; вкладки: Размеры / Доставка &amp; Возврат / Кастом / Оплата.</li>
+          <li><b>Ответственный:</b> R Девелопер · A Владелец · C Маркетолог · I Контент</li>
+          <li><b>Срок:</b> 3 дня · <b>ICE:</b> 378</li>
+          <li><b>Проверка:</b> add_to_cart, выходы с PDP, клики по вкладкам.</li>
+        </ul>
+      </div>
+      <div class="relative p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+        <button class="copy-btn tag px-2 py-1 rounded bg-ink-950 text-white" data-copy="#tpl-4">Копировать</button>
+        <div class="uppercase tag text-slate-500">Шаблон вкладок</div>
+        <pre id="tpl-4" class="mt-3 text-sm">
+Tabs: [Sizing] [Delivery & Returns] [Customization] [Payment]
+Bullets (под кнопкой): Made-to-measure · Production 4–8 weeks · DHL 5–7 days
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Задача 5 -->
+  <section class="sec container py-10 md:py-14" id="task-5" data-step="T5">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="p-6 rounded-2xl bg-ink-950 text-white shadow-card">
+        <h3 class="font-display text-2xl font-black">5) Доверие: подвал с Доставкой/Возвратом/Условиями/Контактами</h3>
+        <p class="mt-3"><b>Почему:</b> людям нужно сразу видеть правила покупки.</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><b>Что сделать (1–2 часа):</b> 4 ссылки; контакты/мессенджеры; иконки платежей/рассрочки.</li>
+          <li><b>Ответственный:</b> R Девелопер · A Владелец · C Маркетолог · I Контент</li>
+          <li><b>Срок:</b> 1 день · <b>ICE:</b> 567</li>
+          <li><b>Проверка:</b> клики по «Контакты», просмотры «Доставка», begin_checkout.</li>
+        </ul>
+      </div>
+      <div class="relative p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+        <button class="copy-btn tag px-2 py-1 rounded bg-ink-950 text-white" data-copy="#tpl-5">Копировать</button>
+        <div class="uppercase tag text-slate-500">Шаблон политики</div>
+        <pre id="tpl-5" class="mt-3 text-sm">
+Вверху каждой политики: краткое резюме (3–4 строки) + якорь на FAQ
+FAQ: 3–4 вопроса (доставка, сроки, налоги/пошлины, возврат)
+Footer: ссылки Shipping / Returns / Terms / Contact + payment badges
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Задача 6 -->
+  <section class="sec container py-10 md:py-14" id="task-6" data-step="T6">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="p-6 rounded-2xl bg-ink-950 text-white shadow-card">
+        <h3 class="font-display text-2xl font-black">6) Квиз «Start custom order» (лидов 3–5%)</h3>
+        <p class="mt-3"><b>Почему:</b> помогает начать и превращает интерес в заявку.</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><b>Что сделать (1–2 часа):</b> поля: дедлайн/бюджет/страна/мерки/референсы; авто-письмо с гайдом; событие <code>generate_lead</code>.</li>
+          <li><b>Ответственный:</b> R Маркетолог · A Владелец · C Девелопер · I Контент</li>
+          <li><b>Срок:</b> 3 дня · <b>ICE:</b> 336</li>
+          <li><b>Проверка:</b> количество <code>generate_lead</code>, открытие авто-письма.</li>
+        </ul>
+      </div>
+      <div class="relative p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+        <button class="copy-btn tag px-2 py-1 rounded bg-ink-950 text-white" data-copy="#tpl-6">Копировать</button>
+        <div class="uppercase tag text-slate-500">Шаблон формы и письма</div>
+        <pre id="tpl-6" class="mt-3 text-sm">
+Form fields: Character / References (links), Deadline, Country, Budget range, Body measurements
+Auto-email: subject "How to take your measurements" + link to guide + checklist
+Event: generate_lead (quiz_submit=true)
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Задача 7 -->
+  <section class="sec container py-10 md:py-14" id="task-7" data-step="T7">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="p-6 rounded-2xl bg-ink-950 text-white shadow-card">
+        <h3 class="font-display text-2xl font-black">7) 3 мини-кейса и отзывы (UGC) на витрину</h3>
+        <p class="mt-3"><b>Почему:</b> реальные истории снимают страх «а вдруг не как на фото».</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><b>Что сделать (1–2 часа):</b> 3 проекта по схеме «задача → решение → сроки → фото»; карусель отзывов; ссылки на карточки.</li>
+          <li><b>Ответственный:</b> R Контент · A Владелец · C Маркетолог · I Девелопер</li>
+          <li><b>Срок:</b> 3 дня · <b>ICE:</b> 294</li>
+          <li><b>Проверка:</b> клики на кейсы, показы блока отзывов.</li>
+        </ul>
+      </div>
+      <div class="relative p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+        <button class="copy-btn tag px-2 py-1 rounded bg-ink-950 text-white" data-copy="#tpl-7">Копировать</button>
+        <div class="uppercase tag text-slate-500">Шаблон кейса</div>
+        <pre id="tpl-7" class="mt-3 text-sm">
+Case title: {Character / Item} — custom build
+Brief: задача клиента (2 строки)
+Solution: материалы/подгонка, сроки производства
+Result: фото (до/после), отзыв 1–2 предложения
+Links: → соответствующие PDP
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Задача 8 -->
+  <section class="sec container py-10 md:py-14" id="task-8" data-step="T8">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="p-6 rounded-2xl bg-ink-950 text-white shadow-card">
+        <h3 class="font-display text-2xl font-black">8) Навести порядок в адресах: старые → 301 на новые</h3>
+        <p class="mt-3"><b>Почему:</b> дубли мешают поиску и людям; один понятный вход — больше органики.</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><b>Что сделать (1–2 часа):</b> список старых адресов; 301 на Shopify; обновить sitemap и robots.</li>
+          <li><b>Ответственный:</b> R Девелопер · A Владелец · C Маркетолог · I Контент</li>
+          <li><b>Срок:</b> 2 дня · <b>ICE:</b> 448</li>
+          <li><b>Проверка:</b> меньше 404, рост органических сессий.</li>
+        </ul>
+      </div>
+      <div class="relative p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+        <button class="copy-btn tag px-2 py-1 rounded bg-ink-950 text-white" data-copy="#tpl-8">Копировать</button>
+        <div class="uppercase tag text-slate-500">Шаблон таблицы редиректов</div>
+        <pre id="tpl-8" class="mt-3 text-sm">
+/old-collection/leather-bracers  →  /collections/leather-bracers
+/old-pdp/viking-boots-123        →  /products/viking-boots
+{мусорные-страницы}              →  410 (gone) или удаление
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Задача 9 -->
+  <section class="sec container py-10 md:py-14" id="task-9" data-step="T9">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="p-6 rounded-2xl bg-ink-950 text-white shadow-card">
+        <h3 class="font-display text-2xl font-black">9) Тексты коллекций + микроразметка</h3>
+        <p class="mt-3"><b>Почему:</b> ответы для поиска и «длинного хвоста» — больше бесплатных переходов.</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><b>Что сделать (1–2 часа):</b> 120–200 слов вверху; H1/H2/H3; FAQ; schema (Product/FAQ/Breadcrumb).</li>
+          <li><b>Ответственный:</b> R Контент · A Владелец · C Маркетолог · I Девелопер</li>
+          <li><b>Срок:</b> 3 дня · <b>ICE:</b> 294</li>
+          <li><b>Проверка:</b> клики и показы из поиска, CTR сниппетов.</li>
+        </ul>
+      </div>
+      <div class="relative p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+        <button class="copy-btn tag px-2 py-1 rounded bg-ink-950 text-white" data-copy="#tpl-9">Копировать</button>
+        <div class="uppercase tag text-slate-500">Шаблон структуры</div>
+        <pre id="tpl-9" class="mt-3 text-sm">
+H1: {Category} — Made to order by SokolWorkshop
+H2: How sizing works · H2: Production & Delivery
+Snippet: ~155 симв. с "4–8 weeks · DHL 5–7 days"
+FAQ: 3 вопроса про сроки, доставку, кастомизацию
+Schema: Product (Availability=PreOrder), FAQ, Breadcrumb
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Задача 10 -->
+  <section class="sec container py-10 md:py-14" id="task-10" data-step="T10">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="p-6 rounded-2xl bg-ink-950 text-white shadow-card">
+        <h3 class="font-display text-2xl font-black">10) GA4/пиксели и 1–2 A/B-теста</h3>
+        <p class="mt-3"><b>Почему:</b> без измерений нельзя улучшать.</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><b>Что сделать (1–2 часа):</b> события: <code>view_item</code>, <code>add_to_cart</code>, <code>begin_checkout</code>, <code>generate_lead</code>, <code>purchase</code>; пиксели; тесты текста кнопок и блока доставки.</li>
+          <li><b>Ответственный:</b> R Маркетолог · A Владелец · C Девелопер · I Контент</li>
+          <li><b>Срок:</b> 2 дня · <b>ICE:</b> 504</li>
+          <li><b>Проверка:</b> конверсия по воронке, стоимость заказа по каналам.</li>
+        </ul>
+      </div>
+      <div class="relative p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+        <button class="copy-btn tag px-2 py-1 rounded bg-ink-950 text-white" data-copy="#tpl-10">Копировать</button>
+        <div class="uppercase tag text-slate-500">Шаблон событий и UTM</div>
+        <pre id="tpl-10" class="mt-3 text-sm">
+GA4 events: view_item, add_to_cart, begin_checkout, generate_lead, purchase
+UTM rules: utm_source, utm_medium, utm_campaign, utm_content (cta-variant), utm_term
+A/B: [CTA copy: "Start custom" vs "Begin your build"] · [Delivery block placement]
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider container"></div>
+
+  <!-- Контент-план -->
+  <section id="content-plan" class="sec container py-10 md:py-14" data-step="04">
+    <header class="mb-6">
+      <h2 class="font-display text-3xl md:text-4xl font-black tracking-tight">Контент-план (10 тем)</h2>
+      <p class="text-slate-600 dark:text-slate-300">В каждой статье: H1–H3, 2–3 внутренние ссылки на коллекции и карточки + блок «Начать кастом-заказ».</p>
+    </header>
+    <div class="grid md:grid-cols-2 gap-6">
+      <ul class="p-6 rounded-2xl bg-ink-950 text-white shadow-card space-y-2 text-[15px]">
+        <li>How to measure for leather armor — пошагово, частые ошибки.</li>
+        <li>Production timeline (4–8 weeks) — этапы, как ускорить.</li>
+        <li>Shipping: DHL 5–7 days — отслеживание, страховка, пошлины.</li>
+        <li>Leather care — как ухаживать, чтобы служило долго.</li>
+        <li>Screen-accurate cosplay: budget & brief — что нужно от клиента.</li>
+      </ul>
+      <ul class="p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10 space-y-2 text-[15px]">
+        <li>Medieval leather bracers: sizes & customization — для поиска.</li>
+        <li>Viking boots made to your measurements — таблица размеров.</li>
+        <li>Cosplay tunics inspired by [universe] — ткани, сроки, доставка.</li>
+        <li>Our heroes: cases & gallery — реальные истории клиентов.</li>
+        <li>Start your custom order: brief template — шаблон брифа + чек-лист.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider container"></div>
+
+  <!-- Тех-блок -->
+  <section id="tech" class="sec container py-10 md:py-14" data-step="05">
+    <header class="mb-6">
+      <h2 class="font-display text-3xl md:text-4xl font-black tracking-tight">Тех-блок (3 критические фикса)</h2>
+    </header>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl bg-ink-950 text-white shadow-card">
+        <h3 class="font-semibold">Один сайт вместо двух</h3>
+        <p class="text-sm mt-2 opacity-90">Перенаправить старые страницы на новые — чтобы человек и поиск всегда попадали куда нужно.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+        <h3 class="font-semibold">Чистая витрина</h3>
+        <p class="text-sm mt-2">Убрать «мусор» и опечатки; внизу — понятные правила и контакты, чтобы спокойно покупать.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+        <h3 class="font-semibold">Быстрые изображения</h3>
+        <p class="text-sm mt-2">Сжать и подгружать картинки «по мере надобности» — сайт быстрее, меньше отказов с телефона.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider container"></div>
+
+  <!-- RACI -->
+  <section id="raci" class="sec container py-10 md:py-14" data-step="06">
+    <header class="mb-6">
+      <h2 class="font-display text-3xl md:text-4xl font-black tracking-tight">RACI-матрица (кто за что отвечает)</h2>
+      <p class="text-slate-600 dark:text-slate-300 tag">Легенда: R — делает; A — утверждает; C — консультирует; I — в курсе.</p>
+    </header>
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm border-separate border-spacing-y-2">
+        <thead class="text-left uppercase tag text-slate-500">
+          <tr>
+            <th class="px-4 py-2">Блок/Задача</th>
+            <th class="px-4 py-2">Владелец</th>
+            <th class="px-4 py-2">Маркетолог</th>
+            <th class="px-4 py-2">Девелопер</th>
+            <th class="px-4 py-2">Контент</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+            <td class="px-4 py-3">Шапка (оффер+CTA)</td><td class="px-4 py-3">A</td><td class="px-4 py-3">R</td><td class="px-4 py-3">C</td><td class="px-4 py-3">I</td>
+          </tr>
+          <tr class="bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+            <td class="px-4 py-3">Подвал (политики/контакты)</td><td class="px-4 py-3">A</td><td class="px-4 py-3">C</td><td class="px-4 py-3">R</td><td class="px-4 py-3">I</td>
+          </tr>
+          <tr class="bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+            <td class="px-4 py-3">«Sold out» → Made to order/Rush</td><td class="px-4 py-3">A</td><td class="px-4 py-3">C</td><td class="px-4 py-3">R</td><td class="px-4 py-3">I</td>
+          </tr>
+          <tr class="bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+            <td class="px-4 py-3">Первый экран PDP</td><td class="px-4 py-3">A</td><td class="px-4 py-3">C</td><td class="px-4 py-3">R</td><td class="px-4 py-3">I</td>
+          </tr>
+          <tr class="bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+            <td class="px-4 py-3">Квиз «Start custom order»</td><td class="px-4 py-3">A</td><td class="px-4 py-3">R</td><td class="px-4 py-3">C</td><td class="px-4 py-3">I</td>
+          </tr>
+          <tr class="bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+            <td class="px-4 py-3">3 кейса + отзывы (UGC)</td><td class="px-4 py-3">A</td><td class="px-4 py-3">C</td><td class="px-4 py-3">I</td><td class="px-4 py-3">R</td>
+          </tr>
+          <tr class="bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+            <td class="px-4 py-3">Редиректы со старых страниц</td><td class="px-4 py-3">A</td><td class="px-4 py-3">C</td><td class="px-4 py-3">R</td><td class="px-4 py-3">I</td>
+          </tr>
+          <tr class="bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+            <td class="px-4 py-3">Тексты коллекций + schema</td><td class="px-4 py-3">A</td><td class="px-4 py-3">C</td><td class="px-4 py-3">I</td><td class="px-4 py-3">R</td>
+          </tr>
+          <tr class="bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+            <td class="px-4 py-3">GA4/пиксели + A/B-тесты</td><td class="px-4 py-3">A</td><td class="px-4 py-3">R</td><td class="px-4 py-3">C</td><td class="px-4 py-3">I</td>
+          </tr>
+          <tr class="bg-white/95 dark:bg-white/10 ring-1 ring-black/5 dark:ring-white/10">
+            <td class="px-4 py-3">Контент-план (10 статей)</td><td class="px-4 py-3">A</td><td class="px-4 py-3">C</td><td class="px-4 py-3">I</td><td class="px-4 py-3">R</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="border-t border-white/30">
+    <div class="container py-10 text-sm grid md:grid-cols-4 gap-6">
+      <div>
+        <div class="flex items-center gap-3 font-black">
+          <span class="inline-block w-8 h-8 rounded-md bg-gradient-to-br from-brand-500 to-accent-500"></span>
+          ProfitCraft
+        </div>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">Документ для владельца сайта <a class="underline hover:text-brand-600" href="https://sokolworkshop.com" target="_blank" rel="noreferrer">sokolworkshop.com</a>.</p>
+      </div>
+      <div>
+        <div class="font-semibold mb-2">Ресурсы</div>
+        <ul class="space-y-1 text-slate-600 dark:text-slate-300">
+          <li><a href="#plan-14" class="hover:text-brand-600">План на 14 дней</a></li>
+          <li><a href="#tasks" class="hover:text-brand-600">10 задач</a></li>
+          <li><a href="#content-plan" class="hover:text-brand-600">Контент-план</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold mb-2">Политики (пример)</div>
+        <ul class="space-y-1 text-slate-600 dark:text-slate-300">
+          <li><a href="#" class="hover:text-brand-600">Shipping</a></li>
+          <li><a href="#" class="hover:text-brand-600">Returns</a></li>
+          <li><a href="#" class="hover:text-brand-600">Terms</a></li>
+          <li><a href="#" class="hover:text-brand-600">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold mb-2">Связь</div>
+        <ul class="space-y-1 text-slate-600 dark:text-slate-300">
+          <li><a href="mailto:hello@profitcraft.agency" class="hover:text-brand-600">hello@profitcraft.agency</a></li>
+          <li><a href="#" class="hover:text-brand-600">Telegram</a></li>
+          <li><a href="#" class="hover:text-brand-600">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="text-center text-xs text-slate-500 py-6">© 2025 ProfitCraft. Готово к печати и подписи.</div>
+  </footer>
+
+  <!-- Скрипты -->
+  <script>
+    // Тема
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if(saved){ root.classList.toggle('dark', saved === 'dark'); }
+    themeToggle?.addEventListener('click', ()=>{
+      root.classList.toggle('dark');
+      localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Печать
+    document.getElementById('printBtn')?.addEventListener('click', ()=> window.print());
+
+    // Copy buttons
+    document.querySelectorAll('[data-copy]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const sel = btn.getAttribute('data-copy');
+        const el = document.querySelector(sel);
+        if(!el) return;
+        const text = el.textContent.trim();
+        navigator.clipboard.writeText(text).then(()=>{
+          const prev = btn.textContent;
+          btn.textContent = 'Скопировано';
+          setTimeout(()=> btn.textContent = prev, 1500);
+        });
+      });
+    });
+
+    // KPI donut
+    (function makeKpi(){
+      const el = document.getElementById('kpiChart'); if(!el) return;
+      new Chart(el, {
+        type: 'doughnut',
+        data: {
+          labels: ['Add-to-cart +','PDP exits −','Revenue +','Leads +'],
+          datasets: [{
+            data: [30, 15, 57, 4], // средние ориентиpы
+            backgroundColor: ['#10b981','#f97316','#06b6d4','#64748b'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { position: 'bottom' } },
+          cutout: '60%'
+        }
+      });
+    })();
+  </script>
+
+  <!-- JSON-LD (Organization) -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"ProfitCraft","url":"https://example.com","logo":"https://placehold.co/256x256/png"}
+  </script>
+</body>
+</html>
